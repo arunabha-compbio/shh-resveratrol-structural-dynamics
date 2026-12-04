@@ -152,12 +152,13 @@ def create_summary_figure():
     ax3.plot([7, 45.5], [78.5, 78.5], color="#85c1e9", lw=1.2)
     rsv_bullets = (
         "- Vina / CB-Dock2 Score: -6.9 kcal/mol\n"
-        "- Mean LJ-SR Energy: -106.4 kJ/mol\n"
-        "- Mean Coul-SR Energy: -64.0 kJ/mol\n"
+        "- Mean LJ-SR: -106.4 | Coul-SR: -64.0 kJ/mol\n"
         "- H-Bonds: 1-3 sustained (Lys45, Glu53)\n"
         "- Ligand RMSD: 0.20-0.64 nm (dynamic)\n"
         "- Pocket RMSF: 0.15-0.25 nm (rigid)\n"
-        "- Compaction: Rg 2.53 -> 2.30 nm\n"
+        "- Rg: 2.53->2.30 nm (compaction)\n"
+        "- SASA: 212->193 nm2\n"
+        "  (less water-accessible surface)\n"
         "- Mode: Dynamic surface-scanning across\n"
         "  shallow basins (dG <= 8.43 kJ/mol)"
     )
