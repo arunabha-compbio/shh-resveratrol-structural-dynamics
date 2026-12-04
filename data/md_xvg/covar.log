@@ -1,0 +1,21 @@
+Covariance analysis log, written Thu Jul 16 00:15:11 2026
+
+Program: covar
+Working directory: /mnt/c/Users/Arunabha/Documents/arunabha_results-20260630T152401Z-3-001/arunabha_results
+
+Read 1001 frames from md_pbc_corrected_fit.xtc (time 0 to 10000 ps)
+Read reference structure for fit from md.tpr
+Read index groups from index.ndx
+
+Analysis group is 'C-alpha' (332 atoms)
+Fit group is 'C-alpha' (332 atoms)
+Analysis is non-mass weighted
+Fit is non-mass weighted
+Diagonalized the 996x996 covariance matrix
+Trace of the covariance matrix before diagonalizing: 46.9256
+Trace of the covariance matrix after diagonalizing: 46.9256
+
+Wrote 996 eigenvalues to eigenval.xvg
+Wrote reference structure to eigenvec.trr
+Wrote average structure to average.pdb and eigenvec.trr
+Wrote eigenvectors 1 to 996 to eigenvec.trr
