@@ -1,0 +1,21 @@
+# Large binary GROMACS trajectories and checkpoints (> 50 MB / water-solvated states)
+data/trajectories/
+data/backups/
+.matplotlib/
+*.xtc
+*.trr
+*.tpr
+*.edr
+*.cpt
+*solv*.gro
+*em.gro
+*nvt.gro
+*npt.gro
+*md.gro
+*newbox.gro
+index.ndx
+# OS / Python cache
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
