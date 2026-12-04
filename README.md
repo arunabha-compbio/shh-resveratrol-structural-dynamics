@@ -196,9 +196,9 @@ python scripts/generate_summary_figure.py
 ---
 
 ## 8. Recommended Next Steps
-1. **Monomer + Zinc Control:** Re-dock resveratrol onto isolated `Chain A` (`3M1N`) with the structural $\text{Zn}^{2+}$ ion preserved to quantify how much the `Chain A–B` crystal interface stabilizes C2.
-2. **Extended Sampling & MM/PBSA:** Extend MD to 50–100 ns in triplicate alongside an *apo* ShhN control and run `gmx_MMPBSA` to quantify binding free energy ($\Delta G_{\text{bind}}$).
-3. **Biophysical & Cellular Validation:** Test direct ShhN binding by SPR or MST (analogous to Stanton et al., 2009) and decouple extracellular ShhN engagement from downstream `SIRT1`/transcriptional effects using a `GLI1`-luciferase assay ± purmorphamine/SAG rescue.
+1. **Monomer + Zinc Control:** Re-docking of resveratrol should be done onto isolated `Chain A` (`3M1N`) with the structural $\text{Zn}^{2+}$ ion preserved to quantify how much the `Chain A–B` crystal interface stabilizes C2.
+2. **Extended Sampling & MM/PBSA:** Extension of MD to 50–100 ns in triplicate can be done alongside an *apo* ShhN control and then `gmx_MMPBSA` can be run to quantify binding free energy ($\Delta G_{\text{bind}}$).
+3. **Biophysical & Cellular Validation:** Testing direct ShhN binding by SPR or MST (analogous to Stanton et al., 2009) along with decoupling extracellular ShhN engagement from downstream `SIRT1`/transcriptional effects using a `GLI1`-luciferase assay ± purmorphamine/SAG rescue are valid future modifications of the project.
 
 ---
 
