@@ -130,9 +130,8 @@ pymol scripts/visualize_complex.pml
 ---
 
 ## Recommended Next Steps (Experimental & Computational Roadmap)
-1. **Monomer Control:** Re-run CB-Dock2/Vina on isolated Chain A (`3M1N`) with the structural $\text{Zn}^{2+}$ ion retained to quantify how much Chain B–Chain A packing stabilizes the C2 cavity.
-2. **Extended Sampling:** Extend production MD to 50–100 ns in triplicate (including an *apo* ShhN control) and compute MM/PBSA binding free energies (`gmx_MMPBSA`) to test whether resveratrol induces long-range allosteric shifts at the PTCH1 or HHIP/5E1 face.
-3. **Biophysical Validation:** Perform Surface Plasmon Resonance (SPR) or Microscale Thermophoresis (MST) with purified recombinant ShhN ± resveratrol, alongside a GLI1-luciferase reporter assay to distinguish direct ShhN binding from downstream epigenetic effects.
+1. **Extended Sampling:** Extend production MD to 50–100 ns in triplicate (including an *apo* ShhN control) and compute MM/PBSA binding free energies (`gmx_MMPBSA`) to test whether resveratrol induces long-range allosteric shifts at the PTCH1 or HHIP/5E1 face.
+2. **Biophysical Validation:** Perform Surface Plasmon Resonance (SPR) or Microscale Thermophoresis (MST) with purified recombinant ShhN ± resveratrol, alongside a GLI1-luciferase reporter assay to distinguish direct ShhN binding from downstream epigenetic effects.
 
 ---
 
