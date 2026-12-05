@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-message: "If you use this repository or analysis pipeline in your research, please cite it as below."
-title: "SHH-Resveratrol-Dynamics: Dissecting the Structural Basis of Resveratrol Binding to Human Sonic Hedgehog (ShhN)"
-abstract: "A computational structural biology investigation evaluating resveratrol binding to human Sonic Hedgehog (PDB 3M1N) via AutoDock Vina, CB-Dock2, all-atom molecular dynamics (GROMACS/CHARMM36), and topological comparison against the native cryo-EM PTCH1 interface (PDB 6OEV) and the Robotnikinin benchmark."
+message: "If you use this repository or analysis scripts, please cite as below."
+title: "Resveratrol–Sonic Hedgehog (ShhN) Exploratory Structural Screen and 10-ns Molecular Dynamics Analysis"
+abstract: "A hypothesis-generating computational screen evaluating resveratrol docking at the PDB 3M1N inter-chain cleft, 10-ns GROMACS/CHARMM36 descriptive trajectory metrics, Vina 9-mode ensemble and Kd calibration against robotnikinin, and static superposition against the native ShhN-PTCH1 cryo-EM complex (PDB 6OEV)."
 authors:
   - family-names: Pal
     given-names: Arunabha
     affiliation: "Department of Microbiology, St. Xavier's College (Autonomous), Kolkata, India"
-date-released: 2026-11-24
-version: 1.0.0
+date-released: 2026-12-06
+version: 1.1.0
 license: MIT
 repository-code: "https://github.com/arunabha-compbio/shh-resveratrol-structural-dynamics"
 keywords:
@@ -18,4 +18,3 @@ keywords:
   - "AutoDock Vina"
   - "PTCH1"
   - "Robotnikinin"
-  - "Structural Biology"
