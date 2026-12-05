@@ -1,66 +1,22 @@
-# Research Gaps and Unique Biological Questions
+# Research Questions & Scientific Caveats
 
-This document outlines the four core scientific gaps and biological questions addressed in this study. Rather than treating this project as a simple virtual screening exercise, we evaluate the structural, biophysical, and topological implications of resveratrol binding to the human Sonic Hedgehog N-terminal signaling domain (ShhN).
-
----
-
-## 1. Research Gap 1: Reconciling Cellular Phenotypes with Structural Reality
-> **Question**: *Does resveratrol's reported suppression of Hedgehog signaling stem from direct physical blockade of the PTCH1 receptor interface, or does it operate via an alternative, allosteric/regulatory surface?*
-
-### Background & Context
-Multiple in vitro cancer biology studies demonstrate that resveratrol treatment markedly downregulates Sonic Hedgehog pathway activity—lowering mRNA and protein expression of SHH, PTCH1, SMO, and GLI1 in colorectal, gastric, cervical, and renal cell carcinoma models. These findings have led to widespread speculation that resveratrol may act as a direct inhibitor of the Hedgehog ligand–receptor axis.
-
-### Structural Reality Check
-In 2018, the cryo-EM structure of native, lipidated human Sonic Hedgehog bound to its twelve-pass transmembrane receptor PTCH1 was solved (**PDB 6OEV**, Qi et al., *Nature* 2018). The cryo-EM complex revealed that the primary binding mechanism is dominated by a "pincer-grasp" where the lipidated N-terminal tail of ShhN (Cys24–Lys38) inserts into the extracellular cavity of PTCH1, supported by a distinct set of globular contact residues:
-$$\mathcal{R}_{\text{PTCH1, 6OEV}} = \{\text{Cys24–Pro36, Lys38, Asp83, Ala108, Ile111, Ser112, Met114, Asn115, Met160, Glu167}\}$$
-
-### Our Structural Finding
-Comparing the residues identified in our AutoDock Vina / CB-Dock2 C2 pocket against $\mathcal{R}_{\text{PTCH1, 6OEV}}$ yielded:
-$$\mathcal{R}_{\text{RSV}} \cap \mathcal{R}_{\text{PTCH1, 6OEV}} = \varnothing$$
-**Key Conclusion**: Resveratrol exhibits **zero residue overlap** with the primary PTCH1 contact surface. Resveratrol *cannot* act as a direct steric competitor for the native PTCH1 palmitoyl/globular interface. Any direct effect on SHH must be mediated through an allosteric/regulatory site, or the observed pathway suppression in cell culture is driven predominantly by indirect/epigenetic mechanisms.
+This note summarizes the open structural questions addressed by this exploratory screen without overstating what a single 10-ns dimer simulation can establish.
 
 ---
 
-## 2. Research Gap 2: Convergence on an Allosteric Regulatory Hotspot
-> **Question**: *How does resveratrol’s binding site compare to known synthetic SHH inhibitors (Robotnikinin) and regulatory protein–protein interaction (PPI) epitopes?*
+## 1. PTCH1 Interface 1 (`6OEV`) vs. Interface 2 (`6DMY`, `6E1H`, `6N7H`)
+* **Qian et al. (2019, *Nat. Commun.*)** showed that tetrameric PTCH1 engages native ShhN through two asymmetric interfaces: **Interface 1** (the palmitoylated N-terminal peptide, predominant in `6OEV`) and **Interface 2** (the $\text{Ca}^{2+}$-mediated globular pseudo-active groove, captured in `6DMY`, `6E1H`, and `6N7H`).
+* Static Kabsch superposition of `6OEV` onto `complex.gro` ($t=0$) and `md_end_10ns.gro` ($t=10\ \text{ns}$) places resveratrol (`UNL`) `18.9–20.4 Å` ($t=0$) and `10.6–20.3 Å` ($t=10\ \text{ns}$) away from `6OEV` PTCH1 (`0` clashes).
+* However, consensus contact `B:Lys45` (9/9 Vina modes) and mode-1 contact `B:Tyr174` (5/9 modes) belong to the `5E1`/`HHIP` pseudo-active surface (Yun et al., 2020), which coincides with **PTCH1 Interface 2**. Therefore, PTCH1 interference **can neither be confirmed nor excluded** without superposing `6DMY`, `6E1H`, and `6N7H`.
 
-### Background & Context
-Before cryo-EM resolved the native SHH–PTCH1 complex, virtual screening campaigns (such as Yun et al., *Front. Chem.* 2020) targeted a putative PPI surface mapped from the co-crystal structures of SHH with neutralizing antibody 5E1 (**PDB 3MXW**) and the endogenous antagonist HHIP (**PDB 3HO5**).
+## 2. Crystallographic Dimer Dependency (`3M1N` A/B Interface)
+* RCSB PDB assigns `3M1N` a **monomeric (`A1`)** biological assembly. Chains A and B in the asymmetric unit share a minimal contact (`Glu71`, `Lys74` on A within 4.0 Å of `Tyr44` on B).
+* On a single `6OEV` Chain C monomer, the consensus Chain A (`68, 73, 74, 76`) and Chain B (`45, 47`) pocket walls are **`25.7–32.9 Å` apart**. Thus, the `C2` pocket depends directly on `3M1N` crystal packing and may not form on monomeric ShhN in solution.
 
-### Our Structural Finding
-1. **Overlap with Regulatory Epitope**: The CB-Dock2 C2 pocket shares 5 residues directly with the Yun et al. regulatory surface:
-   $$\mathcal{R}_{\text{C2}} \cap \mathcal{R}_{\text{Yun PPI}} = \{\text{Tyr44, Lys45, Tyr174, Glu176, His182}\}$$
-   Importantly, resveratrol directly contacts **Lys45** (conventional H-bond) and **Tyr174** ($\pi\text{–}\pi$ stacking).
-2. **Benchmark Comparison with Robotnikinin**: Blind docking of Robotnikinin (the established small-molecule ShhN inhibitor, IC$_{50} \approx 3.1\ \mu\text{M}$) against 3M1N converged on the exact same pocket (Cavity 1 / C2, affinity $-9.7\text{ kcal/mol}$). While resveratrol binds the outer rim of this pocket, Robotnikinin's elongated macrocyclic scaffold extends deep into the zinc-coordinating groove, contacting residues $\text{His134, Glu137, Ser138, Glu176}$, and $\text{His182}$.
+## 3. Omitted Metals & Robotnikinin Benchmark Limitations
+* In `Receptor.pdb`, direct $\text{Zn}^{2+}$ ligands ($\le 2.15\ \text{\AA}$) are `His140`, `Asp147`, and `His182` (`Glu176` is 3.65–3.88 Å away); both $\text{Zn}^{2+}$ ions were stripped for docking/MD, and `3M1N` lacks the structural $\text{Ca}^{2+}$ ions present in `3HO5`/`6N7H`.
+* Robotnikinin has no experimental co-crystal structure (its pose is predicted by docking + QM/MM MD; Hitzenberger et al., 2017) and failed to reduce *Gli1* mRNA in Yun et al.'s (2020) medulloblastoma assay. Furthermore, CB-Dock2's `−9.7 kcal/mol` score overshoots Stanton et al.'s (2009) SPR $K_d = 3.1\ \mu\text{M}$ (`−7.52 kcal/mol`) by `2.18 kcal/mol` (~40-fold).
 
-**Key Conclusion**: Resveratrol targets a validated regulatory/allosteric pseudo-active site groove on ShhN, partially mimicking the pharmacophore locus of synthetic antagonists like Robotnikinin.
-
----
-
-## 3. Research Gap 3: Biophysics of Polyphenol Binding — Dynamic Sampling vs. Rigid Lock-and-Key
-> **Question**: *Does resveratrol form a rigid, locked complex with ShhN, or does it exhibit high conformational entropy and dynamic surface scanning?*
-
-### Background & Context
-Natural polyphenols frequently act as promiscuous, low-to-moderate affinity binders characterized by high desolvation penalties and rotational degrees of freedom. Standard molecular docking provides only a static picture with an arbitrary score, incapable of capturing thermal motion.
-
-### Trajectory Dynamics (10-ns MD)
-1. **Pocket Rigidity vs. Ligand Mobility**: The C$\alpha$ root-mean-square fluctuation (RMSF) of all binding site residues is remarkably stable ($0.15\text{–}0.25\text{ nm}$), demonstrating that the pocket itself is structurally well-ordered. However, the ligand positional RMSD fluctuates between $0.20\text{ and }0.64\text{ nm}$ (mean $\sim 0.33\text{ nm}$) without reaching a single rigid plateau.
-2. **Conformational Landscape**: Cartesian PCA and the Gibbs free energy landscape ($\Delta G \le 8.43\text{ kJ/mol}$) show the complex transitioning between multiple shallow metastable energy basins.
-3. **Induced Compaction**: Throughout the simulation, the complex undergoes structural compaction (Radius of Gyration drops from $2.53\text{ to }2.30\text{ nm}$, SASA decreases from $212\text{ to }193\text{ nm}^2$), while maintaining $1\text{–}3$ dynamic hydrogen bonds and strong short-range van der Waals interactions (mean LJ-SR energy: $-106.4\text{ kJ/mol}$).
-
-**Key Conclusion**: Resveratrol does not act as a locked "key" in a static "lock." Instead, it functions as an entropically dynamic surface-scanner that induces local compaction while exploring closely spaced conformational microstates.
-
----
-
-## 4. Research Gap 4: The Crystallographic Interface Dilemma — Artifact or Latent Multimerization Pocket?
-> **Question**: *To what extent is the predicted binding pocket dependent on crystallographic homodimerization (3M1N Chains A & B) versus an intrinsic surface groove on the functional monomer?*
-
-### Background & Context
-In PDB 3M1N, ShhN crystallizes as a homodimer in the asymmetric unit. The identified C2 cavity is located at the inter-chain cleft:
-* **Chain B contacts**: Lys45, Gln46, Phe47, Ala52, Glu53, Lys54, Trp172, Tyr174 (core pseudo-active site groove).
-* **Chain A contacts**: Phe73, Lys74, Leu76, Thr77, Pro78, Tyr80 (adjacent protomer loop).
-
-### Biological Implication
-While crystallographic interfaces can represent crystal-packing artifacts for proteins that function purely as monomers, Hedgehog proteins in vivo are known to form higher-order multimeric clusters on lipoprotein particles and heparan sulfate proteoglycans (HSPGs) during long-range developmental transport.
-
-**Key Conclusion**: Chain B contains the intrinsic pseudo-active site groove, while Chain A deepens the cavity. We propose that multimeric or clustered assemblies of SHH may create or enhance latent allosteric pockets for hydrophobic small molecules that are shallower on the isolated monomer.
+## 4. Interpreting the 10-ns MD Trajectory Descriptively
+* Over 10 ns, resveratrol remained within the cleft (`md_end_10ns.gro`) while pocket C$\alpha$ RMSF stayed `0.15–0.30 nm`.
+* Because C$\alpha$ `PC1` (48.83% variance) strongly anti-correlates with $R_g$ (`r = -0.867`) and Chain A–B COM distance decreases from `38.22 Å` ($t=0$) to `36.89 Å` ($t=10\ \text{ns}$), the observed $R_g$/SASA decline reflects global inter-chain closure rather than proven ligand-induced compaction.
